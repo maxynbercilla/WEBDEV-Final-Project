@@ -1,4 +1,4 @@
-const reportsStorageKey = "suriReports";
+const reportsStorageKey = "manhattanReports";
 const trackSearchForm = document.querySelector("#track-search-form");
 const trackNumberInput = document.querySelector("#track-report-number");
 const trackNotice = document.querySelector("#track-notice");
@@ -176,7 +176,7 @@ trackSearchForm.addEventListener("submit", (event) => {
 // Read query parameters from the page URL, such as ?report=SR-... or ?demo=verdict.
 const parameters = new URLSearchParams(window.location.search);
 const requestedReport = parameters.get("report") || (
-  parameters.get("demo") === "verdict" ? "SR-20261025-1003" : ""
+   parameters.get("demo") === "verdict" ? "MH-2026-003" : ""
 );
 
 if (requestedReport) {

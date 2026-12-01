@@ -1,21 +1,21 @@
-/* Shared design values and page-wide behavior belong to the homepage. */
+/* Shared Manhattan design values */
 :root {
-  --ink: #182722;
-  --paper: #f7f7f2;
-  --green: #c9f15d;
-  --coral: #ff7059;
-  --display-font: "Space Grotesk", sans-serif;
-  --bs-body-font-family: "DM Sans", sans-serif;
-  --bs-body-color: var(--ink);
-  --bs-body-bg: var(--paper);
+    --ink: #182D3D;
+    --paper: #EEF4F9;
+    --green: #24577A;
+    --coral: #24577A;
+    --display-font: "Space Grotesk", sans-serif;
+    --bs-body-font-family: "DM Sans", sans-serif;
+    --bs-body-color: var(--ink);
+    --bs-body-bg: var(--paper);
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+    html {
+        scroll-behavior: auto;
+    }
 }
