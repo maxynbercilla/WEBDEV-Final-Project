@@ -18,6 +18,7 @@
             --text: #253443;
             --muted: #617181;
             --white: #ffffff;
+            --border: #d9e2ea;
         }
 
         * {
@@ -26,7 +27,7 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 85px;
+            scroll-padding-top: 100px;
         }
 
         body {
@@ -40,120 +41,327 @@
             font-family: 'Space Grotesk', sans-serif;
         }
 
+
+
+        /* NAVIGATION - MATCH REPORT PAGE */
         .navbar {
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: white;
-            min-height: 72px;
-            box-shadow: 0 2px 10px rgba(20, 50, 75, .07);
+            min-height: 78px;
+            padding: 8px 0;
+            background: #f8f9fa;
+            box-shadow: 0 2px 12px rgba(20, 43, 60, .07);
         }
 
         .navbar-brand {
-            color: var(--blue);
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.35rem;
-            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0;
+            color: var(--dark-blue);
+            text-decoration: none;
         }
 
-        .brand-dot {
-            color: #e36b55;
+        .brand-mark {
+            display: grid;
+            width: 38px;
+            aspect-ratio: 1;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--blue);
+            color: #ffffff;
+            font-size: 19px;
+        }
+
+        .navbar .brand-name {
+            display: block;
+            color: var(--dark-blue);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: .02em;
+        }
+
+        .brand-period {
+            color: #6c9bbd;
+        }
+
+        .brand-subtitle {
+            display: block;
+            color: #657585;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .55rem;
+            font-weight: 600;
+            line-height: 1.4;
+            letter-spacing: .14em;
         }
 
         .navbar .nav-link {
-            color: #34495b;
-            font-weight: 500;
-            margin-left: 14px;
+            position: relative;
+            margin-left: 0;
+            padding: 8px;
+            color: #455363;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: color .2s ease;
         }
 
-            .navbar .nav-link:hover {
+            .navbar .nav-link:hover,
+            .navbar .nav-link.active {
                 color: var(--blue);
             }
 
-        .nav-report, .primary-btn {
+                .navbar .nav-link.active::after {
+                    content: "";
+                    position: absolute;
+                    right: 8px;
+                    bottom: 0;
+                    left: 8px;
+                    height: 2px;
+                    background: var(--blue);
+                }
+
+        .nav-report {
             display: inline-block;
-            background: var(--blue);
-            color: white;
-            padding: 11px 22px;
-            border-radius: 5px;
-            text-decoration: none;
+            padding: 11px 20px;
             border: 1px solid var(--blue);
-            transition: .2s;
+            border-radius: 6px;
+            background: var(--blue);
+            color: #ffffff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .2s ease;
         }
 
-            .nav-report:hover, .primary-btn:hover {
+            .nav-report:hover {
+                border-color: var(--dark-blue);
                 background: var(--dark-blue);
-                color: white;
+                color: #ffffff;
             }
 
-        .hero {
-            text-align: center;
-            padding: 90px 20px 75px;
-            background: #f0f5fa;
+        .navbar-toggler {
+            border-color: var(--border);
         }
 
-            .hero h1 {
-                color: var(--blue);
-                font-size: clamp(2rem, 4vw, 3.2rem);
+            .navbar-toggler:focus {
+                box-shadow: none;
+            }
+
+        @media (max-width: 767.98px) {
+            .navbar .navbar-nav {
+                padding-top: 12px;
+                align-items: flex-start !important;
+            }
+
+            .navbar .nav-link {
+                padding: 10px 0;
+            }
+
+                .navbar .nav-link.active::after {
+                    display: none;
+                }
+
+            .nav-report {
+                margin-top: 8px;
+                margin-bottom: 8px;
+            }
+        }
+
+
+
+
+        /* HERO */
+        .hero {
+            text-align: left;
+            padding: 100px 20px 75px;
+            background: linear-gradient(115deg, #183b56 0%, #245477 55%, #397da5 100%);
+            color: #ffffff;
+        }
+
+            .hero .container {
+                max-width: 1200px;
+            }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            color: #c5dfef;
+            font-size: .9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            max-width: 950px;
+            color: #ffffff;
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.08;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            max-width: 850px;
+            color: #e2edf5;
+            margin: 0 0 25px;
+            line-height: 1.8;
+            font-size: 1.15rem;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            padding: 10px 0;
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            position: relative;
+            transition: color .2s ease;
+        }
+
+            .hero-cta::after {
+                content: "";
+                position: absolute;
+                bottom: 3px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background: #a8d5f0;
+                transition: width .3s ease;
+            }
+
+            .hero-cta:hover {
+                color: #c5dfef;
+            }
+
+                .hero-cta:hover::after {
+                    width: 100%;
+                }
+
+            .hero-cta i {
+                transition: transform .3s ease;
+            }
+
+            .hero-cta:hover i {
+                transform: translate(3px, -3px);
+            }
+
+
+        /* REPORT LOOKUP */
+        .lookup-box {
+            max-width: 760px;
+            margin: 45px auto 0;
+            padding: 28px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-align: left;
+            box-shadow: 0 4px 14px rgba(30, 60, 90, .04);
+        }
+
+            .lookup-box h5 {
+                color: var(--text);
+                font-family: 'Space Grotesk', sans-serif;
                 font-weight: 700;
-                margin-bottom: 15px;
             }
 
-            .hero p {
-                color: var(--muted);
-                max-width: 760px;
-                margin: 0 auto 25px;
-                line-height: 1.7;
+            .lookup-box label {
+                font-weight: 600;
+                font-size: .95rem;
+                margin-bottom: 8px;
             }
 
+            .lookup-box input {
+                min-height: 48px;
+                border-color: var(--border);
+                background: #f8fafc;
+            }
+
+                .lookup-box input:focus {
+                    border-color: var(--blue);
+                    box-shadow: 0 0 0 .2rem rgba(36, 84, 119, .12);
+                }
+
+        #lookup-feedback {
+            margin-top: 12px;
+            font-size: .9rem;
+        }
+
+        /* GENERAL SECTIONS */
         .section {
-            padding: 65px 0;
+            padding: 75px 0;
         }
 
         .section-title {
             color: var(--blue);
-            font-size: 1.65rem;
+            font-size: 1.9rem;
             font-weight: 700;
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 35px;
         }
 
-        .how-card, .report-card, .stat-card {
+        /* HOW IT WORKS */
+        .how-section {
+            background: var(--light-blue);
+        }
+
+        .how-card,
+        .report-card {
             background: white;
-            border: 1px solid #d9e2ea;
-            border-radius: 6px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
             height: 100%;
         }
 
         .how-card {
-            padding: 22px;
-            min-height: 125px;
+            padding: 28px;
+            min-height: 160px;
+            transition: transform .2s, box-shadow .2s;
         }
+
+            .how-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 5px 15px rgba(30, 60, 90, .07);
+            }
 
         .step-number {
             color: var(--blue);
+            font-size: 1.15rem;
             font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 14px;
         }
 
-        .how-card h3, .report-card h3 {
+        .how-card h3,
+        .report-card h3 {
             font-family: 'DM Sans', sans-serif;
-            font-size: 1rem;
+            font-size: 1.05rem;
             font-weight: 700;
+            color: var(--text);
         }
 
-        .how-card p, .report-card p {
-            font-size: .88rem;
+        .how-card p,
+        .report-card p {
+            font-size: .95rem;
             color: var(--muted);
             margin-bottom: 0;
+            line-height: 1.6;
         }
 
+        /* RECENT REPORTS */
         .recent-section {
             background: #f8fafc;
         }
 
         .report-card {
-            padding: 10px;
+            padding: 12px;
             transition: transform .2s, box-shadow .2s;
         }
 
@@ -163,68 +371,48 @@
             }
 
         .report-photo {
-            height: 125px;
+            height: 165px;
             background: #e2e8ee;
             color: #7a8792;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 3px;
-            margin-bottom: 10px;
-            font-size: .85rem;
+            border-radius: 5px;
+            margin-bottom: 14px;
+            font-size: .95rem;
         }
 
         .report-card h3 {
-            margin-bottom: 5px;
+            margin-bottom: 7px;
         }
 
         .report-card .small-info {
-            font-size: .76rem;
-            margin-bottom: 4px;
+            font-size: .85rem;
+            margin-bottom: 5px;
         }
 
         .status {
-            color: var(--blue);
+            color: var(--blue) !important;
             font-weight: 600;
         }
 
-        .impact-section {
-            background: #eaf1f7;
-        }
-
-        .stat-card {
-            text-align: center;
-            padding: 22px 12px;
-        }
-
-            .stat-card h3 {
-                color: var(--blue);
-                font-size: 1.7rem;
-                font-weight: 700;
-                margin-bottom: 3px;
-            }
-
-            .stat-card p {
-                color: var(--muted);
-                font-size: .85rem;
-                margin: 0;
-            }
-
+        /* FAQ */
         .faq-section {
             background: white;
         }
 
         .accordion-item {
-            border: 1px solid #dce4eb;
-            margin-bottom: 9px;
-            border-radius: 5px !important;
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+            border-radius: 7px !important;
             overflow: hidden;
         }
 
         .accordion-button {
             font-weight: 600;
             color: var(--text);
-            background: #fff;
+            background: white;
+            padding: 20px 24px;
         }
 
             .accordion-button:not(.collapsed) {
@@ -238,67 +426,188 @@
                 border-color: #b8cbd9;
             }
 
+        .accordion-body {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* CONTACT */
         .contact-section {
-            background: #f0f5fa;
+            background: var(--light-blue);
             text-align: center;
-            padding: 45px 20px;
+            padding: 60px 20px;
+            scroll-margin-top: 85px;
         }
 
             .contact-section p {
                 color: var(--muted);
-                font-size: .9rem;
+                font-size: 1rem;
             }
 
+        .contact-email {
+            color: var(--blue);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .contact-email:hover {
+                color: var(--dark-blue);
+                text-decoration: underline;
+            }
+
+        /* FOOTER */
         footer {
             background: var(--blue);
             color: white;
             text-align: center;
-            padding: 22px 15px;
-            font-size: .85rem;
-        }
-
-        .lookup-box {
-            max-width: 570px;
-            margin: 35px auto 0;
-            padding: 22px;
-            background: white;
-            border: 1px solid #d9e2ea;
-            border-radius: 6px;
-            text-align: left;
-        }
-
-            .lookup-box label {
-                font-weight: 600;
-                font-size: .9rem;
-                margin-bottom: 8px;
-            }
-
-            .lookup-box input {
-                min-height: 45px;
-            }
-
-        #lookup-feedback {
-            margin-top: 12px;
+            padding: 24px 15px;
             font-size: .9rem;
         }
 
-        @media (max-width: 767px) {
+        /* MOBILE */
+        @media (max-width: 991px) {
             .navbar .nav-link {
                 margin-left: 0;
                 padding: 10px 0;
             }
 
+            .navbar-nav {
+                padding-top: 12px;
+                align-items: flex-start !important;
+            }
+
             .nav-report {
                 display: inline-block;
                 margin-top: 8px;
+                margin-bottom: 8px;
             }
+        }
 
+        @media (max-width: 767px) {
             .hero {
                 padding: 65px 18px;
             }
 
             .section {
-                padding: 48px 0;
+                padding: 55px 0;
+            }
+
+            .lookup-box {
+                padding: 22px;
+                margin-top: 35px;
+            }
+
+            .brand-name strong {
+                font-size: 1.15rem;
+            }
+
+            .brand-icon {
+                width: 43px;
+                height: 43px;
+                font-size: 22px;
+            }
+        }
+        /* Report status button */
+        .lookup-box .primary-btn {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            margin-top: 16px;
+            border: none;
+            border-radius: 8px;
+            background-color: #245477;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+            .lookup-box .primary-btn:hover {
+                background-color: #183b56;
+            }
+
+        /* Match Report Page Navbar Sizing */
+        .navbar {
+            min-height: 76px;
+            padding: 8px 0;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 23px;
+            border-radius: 10px;
+        }
+
+        .brand-name strong {
+            font-size: 1.25rem;
+        }
+
+        .brand-name small {
+            font-size: .62rem;
+            letter-spacing: 1.4px;
+        }
+
+        .navbar .nav-link {
+            font-size: .95rem;
+        }
+
+        .nav-report {
+            padding: 11px 20px;
+        }
+
+        @media (max-width: 767px) {
+            .brand-icon {
+                width: 43px;
+                height: 43px;
+                font-size: 21px;
+            }
+
+            .brand-name strong {
+                font-size: 1.15rem;
+            }
+        }
+        /* HERO CTA BUTTONS */
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+            .hero-actions .hero-cta {
+                margin-top: 0;
+            }
+
+        .hero-track-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 13px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+            .hero-track-cta:hover {
+                background: rgba(255, 255, 255, 0.22);
+                border-color: #ffffff;
+                color: #ffffff;
+            }
+
+        @media (max-width: 576px) {
+            .hero-actions {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 14px;
             }
         }
     </style>
@@ -306,82 +615,112 @@
 
 <body>
 
+
+
+
     <!-- NAVIGATION -->
-    <nav class="navbar navbar-expand-lg">
+    <nav class="navbar navbar-expand-lg navbar-light">
         <div class="container">
+
             <a class="navbar-brand" href="#home">
-                Citizen Reporting
+                <span class="brand-icon">
+                    <i class="bi bi-signpost-split-fill"></i>
+                </span>
+
+                <span class="brand-name">
+                    <strong>MANHATTAN<span class="brand-dot">.</span></strong>
+                    <small>CITIZEN REPORTING</small>
+                </span>
             </a>
 
             <button class="navbar-toggler" type="button"
-                    data-bs-toggle="collapse" data-bs-target="#site-navigation"
-                    aria-controls="site-navigation" aria-expanded="false"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#site-navigation"
+                    aria-controls="site-navigation"
+                    aria-expanded="false"
                     aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="site-navigation">
                 <ul class="navbar-nav ms-auto align-items-lg-center">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#how-it-works">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
-                    <li class="nav-item"><a class="nav-link" href="track.html">Track Report</a></li>
-                    <li class="nav-item ms-lg-3">
-                        <a class="nav-report" href="report.html">Report an Issue</a>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
                     </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#recent-reports">Recent Reports</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQ</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact Us</a>
+                    </li>
+
                 </ul>
             </div>
         </div>
     </nav>
 
+
+
+
     <!-- HERO -->
     <header class="hero" id="home">
         <div class="container">
-            <h1>Safer Waiting Areas Start With You</h1>
+
+            <div class="hero-eyebrow">
+                <i class="bi bi-megaphone-fill"></i>
+                MAKE YOUR COMMUTE BETTER
+            </div>
+
+            <h1>Safer Waiting Areas Start With You.</h1>
+
             <p>
                 Report damaged waiting sheds, broken lights, missing signs,
                 and other facility problems in your community.
                 Your report can help make public transportation waiting areas safer and better.
             </p>
-            <a href="report.html" class="primary-btn">
-                Report an Issue
-            </a>
-        </div>
 
-        <!-- REPORT TRACKING FUNCTION -->
-        <div class="lookup-box">
-            <h5 class="fw-bold mb-2">Already submitted a report?</h5>
-            <p class="text-secondary small mb-3">
-                Enter your reference number to check your report status.
-            </p>
+            <div class="hero-actions">
+                <a href="report.html" class="hero-cta">
+                    Tell Us What Needs Fixing
+                    <i class="bi bi-arrow-up-right"></i>
+                </a>
 
-            <form id="lookup-form">
-                <label for="reference-number">Reference Number</label>
-                <input type="text" id="reference-number" class="form-control"
-                       placeholder="e.g. MAN-2026-001" required>
-                <button type="submit" class="primary-btn w-100 mt-3">
-                    Check Report Status →
-                </button>
-            </form>
+                <a href="track.html" class="hero-track-cta">
+                    <i class="bi bi-search"></i>
+                    Track a Report
+                </a>
+            </div>
 
-            <div id="lookup-feedback" aria-live="polite"></div>
-            <a href="track.html" class="small d-inline-block mt-2">
-                Go to report tracking page →
-            </a>
         </div>
     </header>
 
     <!-- HOW IT WORKS -->
-    <section class="section" id="how-it-works">
+    <section class="section how-section" id="how-it-works">
         <div class="container">
+
             <h2 class="section-title">How It Works</h2>
 
             <div class="row g-4">
+
                 <div class="col-md-4">
                     <div class="how-card">
                         <div class="step-number">01</div>
                         <h3>Submit a Report</h3>
-                        <p>Fill out the form with details about the damaged or unsafe waiting area.</p>
+                        <p>
+                            Fill out the form with details about the damaged
+                            or unsafe waiting area.
+                        </p>
                     </div>
                 </div>
 
@@ -389,7 +728,10 @@
                     <div class="how-card">
                         <div class="step-number">02</div>
                         <h3>Review the Report</h3>
-                        <p>The submitted report is checked and reviewed by the responsible team.</p>
+                        <p>
+                            The submitted report is checked and reviewed
+                            by the responsible team.
+                        </p>
                     </div>
                 </div>
 
@@ -397,9 +739,13 @@
                     <div class="how-card">
                         <div class="step-number">03</div>
                         <h3>Track Progress</h3>
-                        <p>Use your reference number to check the status of your submitted report.</p>
+                        <p>
+                            Use your reference number to check the status
+                            of your submitted report.
+                        </p>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
@@ -407,9 +753,11 @@
     <!-- RECENT REPORTS -->
     <section class="section recent-section" id="recent-reports">
         <div class="container">
+
             <h2 class="section-title">Recent Reports</h2>
 
             <div class="row g-4">
+
                 <div class="col-md-4">
                     <div class="report-card">
                         <div class="report-photo">
@@ -442,47 +790,20 @@
                         <p class="small-info status">Status: Under Review</p>
                     </div>
                 </div>
+
             </div>
 
-            <p class="text-center text-secondary small mt-3">
+            <p class="text-center text-secondary small mt-4">
                 Sample reports for demonstration purposes only.
             </p>
-        </div>
-    </section>
 
-    <!-- COMMUNITY IMPACT -->
-    <section class="section impact-section">
-        <div class="container">
-            <h2 class="section-title">Our Community Impact</h2>
-
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="stat-card">
-                        <h3>120+</h3>
-                        <p>Reports Submitted</p>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="stat-card">
-                        <h3>85+</h3>
-                        <p>Issues Reviewed</p>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="stat-card">
-                        <h3>60+</h3>
-                        <p>Issues Resolved</p>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
     <!-- FAQ -->
     <section class="section faq-section" id="faq">
         <div class="container">
+
             <h2 class="section-title">Frequently Asked Questions</h2>
 
             <div class="accordion" id="faqAccordion">
@@ -494,6 +815,7 @@
                             How do I report a damaged waiting area?
                         </button>
                     </h3>
+
                     <div id="faqOne" class="accordion-collapse collapse"
                          data-bs-parent="#faqAccordion">
                         <div class="accordion-body">
@@ -511,6 +833,7 @@
                             What types of problems can I report?
                         </button>
                     </h3>
+
                     <div id="faqTwo" class="accordion-collapse collapse"
                          data-bs-parent="#faqAccordion">
                         <div class="accordion-body">
@@ -528,6 +851,7 @@
                             How can I track the status of my report?
                         </button>
                     </h3>
+
                     <div id="faqThree" class="accordion-collapse collapse"
                          data-bs-parent="#faqAccordion">
                         <div class="accordion-body">
@@ -542,11 +866,23 @@
     </section>
 
     <!-- CONTACT -->
-    <section class="contact-section">
+    <section class="contact-section" id="contact">
         <div class="container">
+
             <h2 class="section-title mb-2">Contact Us</h2>
-            <p>Have a question or need help with a report? Get in touch with us.</p>
-            <p class="mb-1"><i class="bi bi-envelope me-2"></i>citizenreporting@example.com</p>
+
+            <p>
+                Have a question or need help with a report?
+                Get in touch with us.
+            </p>
+
+            <p class="mb-1">
+                <i class="bi bi-envelope me-2"></i>
+                <a class="contact-email" href="mailto:citizenreporting@example.com">
+                    citizenreporting@example.com
+                </a>
+            </p>
+
         </div>
     </section>
 
@@ -558,29 +894,22 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-        // Sample report lookup for prototype demonstration.
-        const sampleReports = {
-            "MAN-2026-001": "Under Review",
-            "MAN-2026-002": "Received",
-            "MAN-2026-003": "Resolved"
-        };
 
-        document.getElementById("lookup-form").addEventListener("submit", function (event) {
-            event.preventDefault();
+        // Update active navigation link when clicked.
+        const navigationLinks = document.querySelectorAll(
+            '.navbar .nav-link[href^="#"]'
+        );
 
-            const reference = document.getElementById("reference-number")
-                .value.trim().toUpperCase();
-            const feedback = document.getElementById("lookup-feedback");
+        navigationLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                navigationLinks.forEach((item) => {
+                    item.classList.remove("active");
+                });
 
-            if (sampleReports[reference]) {
-                feedback.innerHTML =
-                    '<div class="alert alert-success mb-0 mt-2">Report found! Status: <strong>' +
-                    sampleReports[reference] + '</strong></div>';
-            } else {
-                feedback.innerHTML =
-                    '<div class="alert alert-warning mb-0 mt-2">Reference number not found. Try MAN-2026-001, MAN-2026-002, or MAN-2026-003.</div>';
-            }
+                link.classList.add("active");
+            });
         });
+
     </script>
 
 </body>

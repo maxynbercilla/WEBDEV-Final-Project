@@ -1,11 +1,49 @@
+
+/* ========================================
+   MANHATTAN GLOBAL FOOTER
+======================================== */
+
 .site-footer {
-    border-top: 1px solid #D8E2EA;
-    background: #FFFFFF;
-    color: #607487;
-    font-size: 0.85rem;
+    width: 100%;
+    padding: 1.8rem 0;
+    border-top: none;
+    background: #245477;
+    color: #FFFFFF;
+    font-size: 1rem;
+    text-align: center;
+}
+
+    .site-footer p {
+        margin: 0;
+        color: #FFFFFF;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+.footer-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
 .footer-copyright {
-    color: #182D3D;
-    font-weight: 600;
+    color: #FFFFFF;
+    font-weight: 500;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 575px) {
+    .site-footer {
+        padding: 1.5rem 0;
+    }
+
+        .site-footer p {
+            font-size: 0.9rem;
+        }
 }

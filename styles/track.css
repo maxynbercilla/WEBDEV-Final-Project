@@ -1,5 +1,7 @@
 
-/* Manhattan tracking page */
+/* ========================================
+   MANHATTAN TRACKING PAGE
+======================================== */
 
 .track-hero {
     min-height: 25svh;
@@ -221,7 +223,173 @@
     line-height: 1.65;
 }
 
-@media (max-width: 767.98px) {
+/* ========================================
+   NAVIGATION - MATCH HOMEPAGE EXACTLY
+======================================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #ffffff;
+    min-height: 85px;
+    padding: 12px 0;
+    box-shadow: 0 2px 10px rgba(20, 50, 75, .07);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #253443;
+    text-decoration: none;
+}
+
+.brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #245477;
+    color: #ffffff;
+    font-size: 25px;
+}
+
+.brand-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+    .brand-name strong {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: -.5px;
+    }
+
+    .brand-name small {
+        margin-top: 4px;
+        color: #617181;
+        font-size: .65rem;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+    }
+
+.brand-dot {
+    color: #245477;
+}
+
+.navbar .nav-link {
+    color: #34495b;
+    font-size: .95rem;
+    font-weight: 600;
+    margin-left: 12px;
+    padding: 10px 8px;
+    transition: color .2s;
+}
+
+    .navbar .nav-link:hover {
+        color: #245477;
+    }
+
+    .navbar .nav-link.active {
+        color: #245477;
+        position: relative;
+    }
+
+        .navbar .nav-link.active::after {
+            content: "";
+            position: absolute;
+            right: 8px;
+            bottom: 0;
+            left: 8px;
+            height: 2px;
+            background: #245477;
+        }
+
+.navbar-toggler {
+    border-color: #d9e2ea;
+}
+
+    .navbar-toggler:focus {
+        box-shadow: none;
+    }
+
+/* Track page Report an Issue CTA.
+   Uses the same gradient-text treatment as the homepage hero CTA. */
+
+.navbar .nav-report {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    padding: 10px 2px;
+    font-size: .95rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: linear-gradient(90deg, #245477, #4c91bd, #245477);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: background-position .4s ease;
+}
+
+    .navbar .nav-report::after {
+        content: "";
+        position: absolute;
+        bottom: 3px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #245477, #80b9dc);
+        transition: width .3s ease;
+    }
+
+    .navbar .nav-report:hover {
+        background-position: right center;
+    }
+
+        .navbar .nav-report:hover::after {
+            width: 100%;
+        }
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 991px) {
+    .navbar .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+    }
+
+    .navbar-nav {
+        padding-top: 12px;
+        align-items: flex-start !important;
+    }
+
+    .nav-report {
+        display: inline-flex;
+        margin-top: 8px;
+        margin-bottom: 8px;
+    }
+}
+
+@media (max-width: 767px) {
+    .brand-name strong {
+        font-size: 1.15rem;
+    }
+
+    .brand-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 22px;
+    }
+
     .track-report-header {
         flex-direction: column;
     }
@@ -254,5 +422,154 @@
 
     .track-step-copy {
         margin: 0;
+    }
+
+    .navbar .nav-link.active::after {
+        display: none;
+    }
+}
+
+
+/* ========================================
+   HOMEPAGE NAVBAR - SHARED DESIGN
+======================================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    min-height: 76px;
+    padding: 8px 0;
+    background: #f8f9fa;
+    box-shadow: 0 2px 12px rgba(20, 43, 60, .07);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
+    color: #183b56;
+    text-decoration: none;
+}
+
+/* Manhattan Logo Icon */
+
+.brand-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 10px;
+    background: transparent;
+    color: #183b56;
+    font-size: 23px;
+}
+
+/* Manhattan Brand Name */
+
+.navbar .brand-name {
+    display: block;
+    color: #183b56;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: .02em;
+    white-space: nowrap;
+}
+
+.brand-name strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: inherit;
+    font-weight: 700;
+}
+
+.brand-name small {
+    display: inline;
+    margin-top: 0;
+    color: #657585;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .62rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 1.4px;
+}
+
+.brand-dot {
+    color: #183b56;
+}
+
+/* Navigation Links */
+
+.navbar .nav-link {
+    position: relative;
+    margin-left: 0;
+    padding: 8px;
+    color: #455363;
+    font-size: .95rem;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active {
+        color: #245477;
+    }
+
+        .navbar .nav-link.active::after {
+            content: "";
+            position: absolute;
+            right: 8px;
+            bottom: 0;
+            left: 8px;
+            height: 2px;
+            background: #245477;
+        }
+
+/* Navbar Toggler */
+
+.navbar-toggler {
+    border-color: #d9e2ea;
+}
+
+    .navbar-toggler:focus {
+        box-shadow: none;
+    }
+
+/* ========================================
+   RESPONSIVE NAVBAR
+======================================== */
+
+@media (max-width: 991px) {
+    .navbar .navbar-nav {
+        padding-top: 12px;
+        align-items: flex-start !important;
+    }
+
+    .navbar .nav-link {
+        padding: 10px 0;
+    }
+
+        .navbar .nav-link.active::after {
+            display: none;
+        }
+}
+
+@media (max-width: 767.98px) {
+    .navbar {
+        min-height: 68px;
+    }
+
+    .brand-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 21px;
+    }
+
+    .navbar .brand-name {
+        font-size: 1.15rem;
     }
 }
